@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v3 — 758 accounted, 198 ranked by value × 12-month odds</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="cover">
+  <div class="cover-top">
+    <div>
+      <h1>Token Radar <span class="v">v3</span></h1>
+      <p class="tag">Every pre-token protocol in the sealed DefiLlama snapshot, ranked by <b>expected value = value-if-launched × 12-month token odds</b>. Both terms are fitted on the snapshot's own traded tokens and held-out tested twice. Every row carries a costed farm verdict.</p>
+    </div>
+    <div class="cover-badge">758 protocols accounted for<br><b>198 ranked · 416 with a token · 144 set aside</b><br><span>snapshot 2026-11-14 · DefiLlama · TVL ≥ $5M</span></div>
+  </div>
+  <div class="proof" id="proof">
+    <div class="proof-cell"><span class="proof-num" id="p-auc">0.839</span><span class="proof-lab">token-odds AUC, leave-one-out (326 peers)</span></div>
+    <div class="proof-cell"><span class="proof-num" id="p-brier">0.160</span><span class="proof-lab">token-odds Brier vs 0.239 base rate</span></div>
+    <div class="proof-cell"><span class="proof-num" id="p-wf">×1.81</span><span class="proof-lab">size-curve walk-forward vs flat median multiple</span></div>
+    <div class="proof-cell"><span class="proof-num" id="p-loo">1.159</span><span class="proof-lab">value LOO log error vs 1.240 flat (101 comparables)</span></div>
+    <div class="proof-cell"><span class="proof-num" id="p-verdicts">18 FARM</span><span class="proof-lab">costed verdicts: 18 FARM · 28 THIN · 152 SKIP</span></div>
+  </div>
+  <p class="integrity" id="integrity">Integrity: 758 = 198 ranked + 416 with-token + 144 set aside (128 wrapped/staked/bridged/exchange categories, 11 versioned pools, 5 wrapped-name products). Value curve ln(mcap) = 5.012 + 0.659·ln(TVL) − 0.651·Lending, Huber fit on 101 of 128 traded tokens (1 versioned pool and 26 outside the 30× mcap/TVL band excluded by name-free rules); middle half of traded tokens fetch 0.42×–2.71× the curve. Terms that failed either held-out test (growth, age, chains, Ethereum, Derivatives, curvature) stay out — the tests are printed in Blind tests. Rank ranges from 200 seeded bootstrap refits. This page refits both models in your browser from the embedded data and checks them against the program's numbers.</p>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="board" class="on">Board · 198 ranked</button>
+  <button data-tab="live">Live tokens · 128 traded</button>
+  <button data-tab="blind">Blind tests</button>
+  <button data-tab="comps">Comparables · 101</button>
+  <button data-tab="methods">Methods &amp; accounting</button>
+</nav>
+<main id="app" aria-busy="true"></main>
+<footer>
+  <p>Token Radar v3 · model radar-3 · deterministic: seeded bootstrap (seed 20261213), slug tie-breaks, no network. Odds are peer-calibrated launch propensities from a cross-sectional snapshot — a ranking input, not a promise that any protocol will launch. Farm math: 10% of expected value pro-rata by deposit/TVL (Arbitrum handed users 11.62% of its token; 10% is the stated pool share), 6 transactions at the cheapest chain's gas, $2 bridge, 5%/yr opportunity cost over a 60/45/30-day hold by age.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
